@@ -26,7 +26,8 @@ public interface SledgerUserRepo extends JpaRepository<SledgerUser, Long> {
             FROM sledger_user u
             LEFT JOIN sledger_transactions t
                 ON t.user_id = u.user_id
-               AND t.status = 'Collected'
+               AND t.is_reconciled = 'N'
+               AND t.status IN ('Collected', 'Deposited')
             WHERE u.agent_code = :agentCode
               AND u.bank_code = :bankCode
             GROUP BY

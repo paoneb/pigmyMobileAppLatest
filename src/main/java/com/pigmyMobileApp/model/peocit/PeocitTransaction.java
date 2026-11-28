@@ -69,4 +69,7 @@ public class PeocitTransaction {
 
     @Column
     private String vpncode;
+
+    @Column
+    private String is_reconciled;
 }

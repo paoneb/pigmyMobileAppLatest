@@ -63,4 +63,7 @@ public class SledgerTransaction {
     @Column
     private String branchCode;
 
+    @Column
+    private String is_reconciled;
+
 }

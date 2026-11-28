@@ -25,7 +25,8 @@ public interface PeocitUserRepo extends JpaRepository<PeocitUser, Long> {
             FROM peocit_user u
             LEFT JOIN peocit_transactions t
                 ON t.user_id = u.user_id
-               AND t.status = 'Collected'
+              AND t.is_reconciled = 'N'
+               AND t.status IN ('Collected', 'Deposited')
             WHERE u.agent_code = :agentCode
               AND u.bank_code = :bankCode
             GROUP BY

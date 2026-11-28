@@ -66,4 +66,7 @@ public class Transaction {
 
     @Column
     private LocalDate agentDepositedDate;
+
+    @Column
+    private String is_reconciled;
 }

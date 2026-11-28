@@ -54,6 +54,7 @@ public class TransactionService {
             transactionToDB.setCollectedDate(LocalDate.now());
             transactionToDB.setCollectiontype(transactionRequest.getCollectiontype());
             transactionToDB.setStatus("Collected");
+            transactionToDB.setIs_reconciled("N");
             transactionToDB.setSchemeId(transactionRequest.getSchemeId());
             transactionToDB.setSchemename(transactionRequest.getSchemename());
             transactionToDB.setUserId(transactionRequest.getUserId());
@@ -94,6 +95,7 @@ public class TransactionService {
             transactionPeocitToDB.setCollectedDate(LocalDate.now());
             transactionPeocitToDB.setCollectiontype(transactionRequestPeocit.getCollectiontype());
             transactionPeocitToDB.setStatus("Collected");
+            transactionPeocitToDB.setIs_reconciled("N");
             transactionPeocitToDB.setSchemeId(transactionRequestPeocit.getSchemeId());
             transactionPeocitToDB.setSchemename(transactionRequestPeocit.getSchemename());
             transactionPeocitToDB.setUserId(transactionRequestPeocit.getUserId());
@@ -134,6 +136,7 @@ public class TransactionService {
             sledgertransactionToDB.setCollectedDate(LocalDate.now());
             sledgertransactionToDB.setCollectiontype(transactionRequest.getCollectiontype());
             sledgertransactionToDB.setStatus("Collected");
+            sledgertransactionToDB.setIs_reconciled("N");
             sledgertransactionToDB.setSchemeId(transactionRequest.getSchemeId());
             sledgertransactionToDB.setUserId(transactionRequest.getUserId());
             sledgertransactionToDB.setTransactionId(transactionRequest.getTransactionId());
