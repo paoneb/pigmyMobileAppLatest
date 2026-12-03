@@ -29,12 +29,14 @@ public interface AgentRepo extends JpaRepository<AgentLogin,Long> {
 
 
     @Query(value = "SELECT a.limit_amount AS limitAmount, " +
-            "a.grace_days AS graceDays, a.offline_transaction_limit AS offlineTransactionLimit, " +
+            "a.grace_days AS graceDays, " +
+            "a.offline_transaction_limit AS offlineTransactionLimit, " +
             "rt.token AS refreshToken, " +
-            "aw.deposit_date AS lastDepositDate " +
+            "COALESCE(aw.deposit_date, a.created_date) AS lastDepositDate " +
             "FROM agents a " +
             "LEFT JOIN refresh_tokens rt ON a.phone = rt.mobile_number " +
-            "JOIN agents_deposit aw ON aw.agent_code = a.agent_code AND aw.bank_code = a.bank_code " +
+            "LEFT JOIN agents_deposit aw ON aw.agent_code = a.agent_code " +
+            "AND aw.bank_code = a.bank_code " +
             "WHERE a.phone = :phoneNumber " +
             "ORDER BY aw.deposit_date DESC LIMIT 1",
             nativeQuery = true)
