@@ -13,6 +13,7 @@ public interface AgentBankProjection {
     Long getlimitAmount();
     int getGraceDays();
     int getOfflineTransactionLimit();
+    int getTransactionLimitPerUser();
     LocalDate getLastDepositDate();
 
 

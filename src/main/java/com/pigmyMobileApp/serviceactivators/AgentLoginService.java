@@ -34,6 +34,7 @@ public class AgentLoginService {
         e.setProperty("limitAmount", agentLogin.getlimitAmount());
         e.setProperty("graceDays", agentLogin.getGraceDays());
         e.setProperty("offlineTransactionLimit", agentLogin.getOfflineTransactionLimit());
+        e.setProperty("transactionLimitPerUser", agentLogin.getTransactionLimitPerUser());
         e.setProperty("lastDepositDate", agentLogin.getLastDepositDate() != null ? agentLogin.getLastDepositDate().toString() : "No deposits yet");
         e.setProperty("schemes", schemeMappingRepo.findByBankCode(agentLogin.getBankCode()));
         e.setProperty("bankType", agentLogin.getbankType());
@@ -55,6 +56,7 @@ public class AgentLoginService {
             long limitAmount = authenticateMeProjection.getlimitAmount();
             int graceDays = authenticateMeProjection.getGraceDays();
             int offlineTransactionLimit = authenticateMeProjection.getOfflineTransactionLimit();
+            int transactionlimitPerUser = authenticateMeProjection.getTransactionLimitPerUser();
             String lastDepositDate = authenticateMeProjection.getLastDepositDate().toString();
             String refreshTokenFromDB = authenticateMeProjection.getRefreshToken();
 
@@ -68,6 +70,7 @@ public class AgentLoginService {
                     "limitAmount", limitAmount,
                     "graceDays", graceDays,
                     "offlineTransactionLimit", offlineTransactionLimit,
+                    "transactionlimitPerUser", transactionlimitPerUser,
                     "lastDepositDate", lastDepositDate,
                     "isAgentRevoked", isAgentRevoked));
 

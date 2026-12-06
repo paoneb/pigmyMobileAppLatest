@@ -19,6 +19,7 @@ public class AgentLoginResponse {
     private long  limitAmount;
     private int graceDays;
     private int offlineTransactionLimit;
+    private int transactionLimitPerUser;
     private String refreshToken;
     private String accessToken;
     private List<SchemesDTO> schemes;

@@ -1,9 +1,13 @@
 package com.pigmyMobileApp.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.persistence.*;
 import lombok.Data;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "user")
@@ -39,5 +43,13 @@ public class User {
 
     @Column
     private String mobilenumber;
+
+    @Column
+    @JsonIgnore
+    private LocalDate createdDate;
+
+    @Column
+    @JsonIgnore
+    private LocalDateTime lastUploadDate;
 
 }
