@@ -70,7 +70,7 @@ public class AgentLoginService {
                     "limitAmount", limitAmount,
                     "graceDays", graceDays,
                     "offlineTransactionLimit", offlineTransactionLimit,
-                    "transactionlimitPerUser", transactionlimitPerUser,
+                    "transactionLimitPerUser", transactionlimitPerUser,
                     "lastDepositDate", lastDepositDate,
                     "isAgentRevoked", isAgentRevoked));
 
